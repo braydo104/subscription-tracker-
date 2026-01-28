@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💳 Subscription Tracker</h1>
+            <p class="subtitle">Keep track of all your subscriptions and payment dates</p>
+        </header>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Total Subscriptions</h3>
+                <p class="stat-number" id="totalSubs">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Monthly Cost</h3>
+                <p class="stat-number" id="monthlyCost">$0.00</p>
+            </div>
+            <div class="stat-card">
+                <h3>Yearly Cost</h3>
+                <p class="stat-number" id="yearlyCost">$0.00</p>
+            </div>
+        </div>
+
+        <div class="add-subscription-form">
+            <h2>Add New Subscription</h2>
+            <form id="subscriptionForm">
+                <div class="form-group">
+                    <label for="serviceName">Service Name</label>
+                    <input type="text" id="serviceName" placeholder="e.g., Netflix, Spotify" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cost">Cost</label>
+                        <input type="number" id="cost" step="0.01" min="0" placeholder="9.99" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="billingCycle">Billing Cycle</label>
+                        <select id="billingCycle" required>
+                            <option value="monthly">Monthly</option>
+                            <option value="yearly">Yearly</option>
+                            <option value="weekly">Weekly</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nextPayment">Next Payment Date</label>
+                    <input type="date" id="nextPayment" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category">
+                        <option value="entertainment">Entertainment</option>
+                        <option value="productivity">Productivity</option>
+                        <option value="fitness">Fitness</option>
+                        <option value="music">Music</option>
+                        <option value="cloud">Cloud Storage</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-add">Add Subscription</button>
+            </form>
+        </div>
+
+        <div class="subscriptions-container">
+            <h2>Your Subscriptions</h2>
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="entertainment">Entertainment</button>
+                <button class="filter-btn" data-filter="productivity">Productivity</button>
+                <button class="filter-btn" data-filter="fitness">Fitness</button>
+                <button class="filter-btn" data-filter="music">Music</button>
+                <button class="filter-btn" data-filter="cloud">Cloud</button>
+                <button class="filter-btn" data-filter="other">Other</button>
+            </div>
+            <div id="subscriptionsList" class="subscriptions-list">
+                <p class="empty-state">No subscriptions yet. Add one above to get started!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
